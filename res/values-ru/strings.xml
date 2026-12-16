@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Диспетчер задач</string>
+    <string name="settings_summary">Узнайте, какие приложения используют больше всего ресурсов</string>
+
+    <string name="cpu_memory_title">ЦП и память</string>
+    <string name="cpu_model_threads">%1$s, потоков: %2$d</string>
+    <string name="cpu_user">Пользователь</string>
+    <string name="cpu_system">Система</string>
+    <string name="memory_title">Используется памяти</string>
+    <string name="swap_title">Используется подкачки</string>
+    <string name="memory_used">Занято</string>
+    <string name="memory_buffers">Буферы</string>
+    <string name="memory_cached">Кеш</string>
+    <string name="memory_free">Свободно</string>
+
+    <string name="processes_title">Процессы</string>
+    <string name="column_task">Задача</string>
+    <string name="column_app">Приложение</string>
+    <string name="column_process">Процесс</string>
+    <string name="column_cpu">Нагрузка на ЦП</string>
+    <string name="column_memory">Память</string>
+    <string name="column_cpu_time">Время ЦП</string>
+    <string name="sort_ascending">По возрастанию</string>
+    <string name="sort_descending">По убыванию</string>
+    <string name="sort_direction">Порядок сортировки: %1$s</string>
+    <string name="process_name_pid">%1$s (%2$d)</string>
+
+    <string name="back">Назад</string>
+    <string name="end_task">Завершить задачу</string>
+    <string name="end_task_failed">Не удалось завершить «%1$s». Повторите попытку.</string>
+    <string name="app_not_running">Больше не запущено: «%1$s». Вернитесь к списку.</string>
+
+    <string name="wakelocks_title">Блокировки сна</string>
+    <string name="wakelocks_none">Ничто не удерживает ПК от перехода в спящий режим.</string>
+    <string name="wakelock_source_system">Система</string>
+    <string name="wakelock_source_kernel">Ядро</string>
+    <string name="loading">Чтение процессов</string>
+    <string name="of_total">из %1$s</string>
+    <string name="axis_percent">%1$d%%</string>
+    <string name="chart_start">2 мин назад</string>
+    <string name="chart_now">Сейчас</string>
+
+    <string name="tab_processes">Процессы</string>
+    <string name="tab_performance">Производительность</string>
+    <string name="tab_app_history">История приложений</string>
+    <string name="tab_startup">Автозагрузка</string>
+    <string name="tab_users">Пользователи</string>
+    <string name="tab_details">Подробности</string>
+    <string name="tab_services">Службы</string>
+    <string name="tab_memory">Память</string>
+    <string name="shortcut_hint">Ctrl+Tab или Ctrl+цифры от 1 до 7 переключают страницы.</string>
+
+    <string name="group_apps">Приложения</string>
+    <string name="group_background">Фоновые процессы</string>
+    <string name="column_disk">Диск</string>
+    <string name="column_network">Сеть</string>
+    <string name="column_network_total">Сетевые данные</string>
+    <string name="column_cpu_short">ЦП</string>
+    <string name="column_name">Имя</string>
+    <string name="column_pid">PID</string>
+    <string name="column_status">Состояние</string>
+    <string name="column_user">Пользователь</string>
+    <string name="column_threads">Потоки</string>
+    <string name="column_processes">Процессы</string>
+    <string name="column_service">Служба</string>
+    <string name="column_running_for">Время работы</string>
+    <string name="column_start_at_boot">Запуск вместе с ПК</string>
+
+    <string name="perf_disk">Диск (%1$s)</string>
+    <string name="perf_network">Сеть (%1$s)</string>
+    <string name="perf_gpu">ГП</string>
+    <string name="perf_overview">Обзор</string>
+    <string name="perf_overview_count">Ресурсов: %1$d</string>
+    <string name="perf_receive_send">Приём %1$s, передача %2$s</string>
+    <string name="fact_utilization">Загрузка</string>
+    <string name="fact_speed">Скорость</string>
+    <string name="fact_max_speed">Максимальная скорость</string>
+    <string name="fact_cores">Ядра</string>
+    <string name="fact_logical">Логические процессоры</string>
+    <string name="fact_processes">Процессы</string>
+    <string name="fact_threads">Потоки</string>
+    <string name="fact_uptime">Время работы</string>
+    <string name="fact_active_time">Время активности</string>
+    <string name="fact_transfer_rate">Скорость передачи</string>
+    <string name="fact_read">Чтение</string>
+    <string name="fact_write">Запись</string>
+    <string name="fact_read_speed">Скорость чтения</string>
+    <string name="fact_write_speed">Скорость записи</string>
+    <string name="fact_receive">Приём</string>
+    <string name="fact_send">Передача</string>
+    <string name="fact_interface">Интерфейс</string>
+    <string name="fact_video_memory">Видеопамять</string>
+    <string name="fact_temperature">Температура</string>
+    <string name="fact_driver">Драйвер</string>
+    <string name="gpu_load_not_reported">Не сообщается</string>
+    <string name="value_celsius">%1$d °C</string>
+
+    <string name="status_running">Выполняется</string>
+    <string name="status_closed">Закрыто</string>
+    <string name="status_enabled">Включено</string>
+    <string name="status_disabled">Отключено</string>
+    <string name="status_foreground">На переднем плане</string>
+    <string name="status_background">В фоне</string>
+    <string name="app_history_hint">Время ЦП с момента открытия этого окна, сетевые данные с момента запуска ПК.</string>
+    <string name="app_history_empty">Пока ни одно приложение не использовало ПК.</string>
+    <string name="startup_hint">Приложения, которые запускаются при включении ПК.</string>
+    <string name="startup_empty">Ни одно приложение не запускается вместе с ПК.</string>
+    <string name="startup_failed">Не удалось изменить «%1$s». Повторите попытку.</string>
+    <string name="users_hint">Что запущено у каждого пользователя этого ПК.</string>
+    <string name="users_empty">Для этого пользователя ничего не запущено.</string>
+    <string name="user_system">Системный пользователь</string>
+    <string name="user_named">Пользователь %1$d</string>
+    <string name="user_current">Пользователь %1$d (вы)</string>
+    <string name="user_summary">Процессов: %1$d, память: %2$s, ЦП: %3$s</string>
+    <string name="details_hint">Все процессы с их PID, пользователем и состоянием.</string>
+    <string name="details_empty">Процессы не найдены.</string>
+    <string name="state_running">Выполняется</string>
+    <string name="state_sleeping">Спит</string>
+    <string name="state_waiting">Ожидает диск</string>
+    <string name="state_idle">Простаивает</string>
+    <string name="state_stopped">Остановлен</string>
+    <string name="state_zombie">Завершён</string>
+    <string name="state_unknown">Неизвестно</string>
+    <string name="services_hint">Службы, которые работают сейчас, и то, что не даёт ПК уснуть.</string>
+    <string name="services_empty">Ни одна служба не запущена.</string>
+</resources>
