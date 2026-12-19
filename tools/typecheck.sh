@@ -34,6 +34,8 @@ PY
 CP=$(ls "$WORK"/libs/*.jar | tr '\n' ':')
 CP=$CP$INTER/external/kotlinx.coroutines/kotlinx_coroutines/linux_glibc_common/combined/kotlinx_coroutines.jar
 CP=$CP:$INTER/frameworks/base/framework-minus-apex/android_common/combined/framework.jar
+# TrafficStats, which lives in the connectivity module, not in framework.jar.
+CP=$CP:$(ls "$INTER"/packages/modules/Connectivity/framework-t/framework-connectivity-t.impl/android_common*/turbine-combined/framework-connectivity-t.jar | head -1)
 JAVA_OPTS="-Xmx1536m" nice -n 19 "$TOP/external/kotlinc/bin/kotlinc" -no-reflect -jvm-target 21 \
   -Xplugin="$TOP/external/kotlinc/lib/compose-compiler-plugin.jar" \
   -cp "$CP" -d "$WORK/out" "$HERE/core/src" "$HERE/src" "$WORK/gen"
