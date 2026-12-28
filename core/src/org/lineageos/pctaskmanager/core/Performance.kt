@@ -9,8 +9,9 @@ data class DiskCounters(val name: String, val readBytes: Long, val writeBytes: L
 data class NetCounters(val name: String, val rxBytes: Long, val txBytes: Long)
 
 /**
- * What the GPU driver exposes in sysfs. amdgpu reports a load and video memory, i915 and xe a load worked out from their
- * idle counter; nouveau reports neither, so [busyPercent] is null for it and the GPU still shows with its driver and temperature.
+ * What the GPU driver exposes in sysfs. amdgpu reports a load, its dedicated video memory (VRAM) and the system memory it
+ * maps (GTT, the shared memory an integrated GPU mostly lives in); i915 and xe a load worked out from their idle counter;
+ * nouveau reports neither, so [busyPercent] is null for it and the GPU still shows with its driver and temperature.
  */
 data class GpuReading(
     val name: String,
@@ -19,6 +20,8 @@ data class GpuReading(
     val vramTotalKb: Long,
     val driver: String = "",
     val temperatureCelsius: Double? = null,
+    val gttUsedKb: Long = 0L,
+    val gttTotalKb: Long = 0L,
 )
 
 object DiskStats {
@@ -145,11 +148,26 @@ class GpuReader(private val source: ProcSource) {
         val vendorId = source.read("$device/vendor")?.trim() ?: return null
         val driver = readDriver(device)
         val busy = (loadByDriver[driver] ?: DirectLoad).read(source, card, nowMillis)
-        val used = source.read("$device/mem_info_vram_used")?.trim()?.toLongOrNull() ?: 0L
-        val total = source.read("$device/mem_info_vram_total")?.trim()?.toLongOrNull() ?: 0L
         val name = "${vendors[vendorId].orEmpty()} GPU".trim()
-        return GpuReading(name, busy, used / 1024, total / 1024, driver, readTemperature(device))
+        return GpuReading(
+            name,
+            busy,
+            readKb(device, "mem_info_vram_used"),
+            readKb(device, "mem_info_vram_total"),
+            driver,
+            readTemperature(device),
+            readKb(device, "mem_info_gtt_used"),
+            readKb(device, "mem_info_gtt_total"),
+        )
     }
+
+    /**
+     * One of amdgpu's memory files, in bytes, as KB; 0 when the driver has none. i915 and xe have no such file for the
+     * system memory an integrated GPU uses: only /proc/<pid>/fdinfo tells it (drm-total-system0 for i915,
+     * drm-total-system for xe), and an app cannot read other processes' fdinfo.
+     */
+    private fun readKb(device: String, file: String): Long =
+        (source.read("$device/$file")?.trim()?.toLongOrNull() ?: 0L) / BYTES_PER_KB
 
     private fun readDriver(device: String): String = source.read("$device/uevent").orEmpty().lineSequence()
         .firstOrNull { it.startsWith(DRIVER_KEY) }?.removePrefix(DRIVER_KEY)?.trim().orEmpty()
@@ -164,6 +182,7 @@ class GpuReader(private val source: ProcSource) {
         const val MAX_HWMONS = 16
         const val MILLIDEGREES = 1000.0
         const val DRIVER_KEY = "DRIVER="
+        const val BYTES_PER_KB = 1024L
     }
 }
 
@@ -214,6 +233,8 @@ data class GpuState(
     val vramTotalKb: Long,
     val driver: String = "",
     val temperatureCelsius: Double? = null,
+    val gttUsedKb: Long = 0L,
+    val gttTotalKb: Long = 0L,
 )
 
 /** The machine-wide numbers of the Performance page. */
@@ -259,6 +280,8 @@ internal class PerformanceTracker(private val historySize: Int) {
         gpu.vramTotalKb,
         gpu.driver,
         gpu.temperatureCelsius,
+        gpu.gttUsedKb,
+        gpu.gttTotalKb,
     )
 
     private fun diskState(old: DiskCounters?, now: DiskCounters, seconds: Double): DiskState {

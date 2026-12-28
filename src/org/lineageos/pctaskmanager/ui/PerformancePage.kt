@@ -402,7 +402,8 @@ private fun formatCelsius(celsius: Double) = stringResource(R.string.value_celsi
 @Composable
 private fun GpuDetail(gpu: GpuState, modifier: Modifier) {
     val formats = rememberFormats()
-    val memory = gpu.vramTotalKb.takeIf { it > 0 }?.let { formats.formatMemory(gpu.vramUsedKb) + " " + stringResource(R.string.of_total, formats.formatMemory(it)) }
+    val dedicated = formatUsedOfTotal(formats, gpu.vramUsedKb, gpu.vramTotalKb)
+    val shared = formatUsedOfTotal(formats, gpu.gttUsedKb, gpu.gttTotalKb)
     val utilization = gpu.busyPercent?.let { formats.formatPercent(it) } ?: stringResource(R.string.gpu_load_not_reported)
     ContentCard(modifier, title = stringResource(R.string.perf_gpu), subtitle = gpu.name, icon = Icons.Outlined.Tv, accent = Accent.SECONDARY) {
         gpu.busyPercent?.let {
@@ -417,12 +418,18 @@ private fun GpuDetail(gpu: GpuState, modifier: Modifier) {
             listOfNotNull(
                 stringResource(R.string.fact_utilization) to utilization,
                 gpu.temperatureCelsius?.let { stringResource(R.string.fact_temperature) to formatCelsius(it) },
-                memory?.let { stringResource(R.string.fact_video_memory) to it },
+                dedicated?.let { stringResource(R.string.fact_dedicated_memory) to it },
+                shared?.let { stringResource(R.string.fact_shared_memory) to it },
                 gpu.driver.takeIf { it.isNotEmpty() }?.let { stringResource(R.string.fact_driver) to it },
             ),
         )
     }
 }
+
+/** "1.2 GB of 4 GB", or null when the driver reports no such memory. */
+@Composable
+private fun formatUsedOfTotal(formats: Formats, usedKb: Long, totalKb: Long): String? =
+    totalKb.takeIf { it > 0 }?.let { formats.formatMemory(usedKb) + " " + stringResource(R.string.of_total, formats.formatMemory(it)) }
 
 @Composable
 private fun DetailDivider() = HorizontalDivider(Modifier.padding(vertical = 20.dp), color = MaterialTheme.colorScheme.outlineVariant)

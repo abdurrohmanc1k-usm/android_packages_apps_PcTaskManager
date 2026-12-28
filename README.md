@@ -21,8 +21,9 @@ move to the next and previous one.
   load, else the first card with a vendor id), each with a live mini graph; the selected one opens a large graph and
   its details. CPU: user and system curves, speed, highest speed, cores, logical processors, processes,
   threads, uptime. Memory: the used, buffers, cached and free breakdown and swap. Disk: active time and the
-  read and write rates. Network: receive and send rates. GPU: load, temperature, video memory and driver, each where
-  the driver reports it.
+  read and write rates. Network: receive and send rates. GPU: load, temperature, dedicated memory (VRAM),
+  shared memory (GTT, the system memory the GPU maps, where an integrated GPU keeps most of its data) and driver,
+  each where the driver reports it.
 - **App history**: CPU time of each app since the window opened (kept after the app closes) and the network
   data of its uid since the PC started.
 - **Startup apps**: the apps with a receiver for the boot broadcast, with a switch that disables or enables
@@ -47,7 +48,7 @@ declares the signature permission `org.lineageos.pctaskmanager.permission.READ_P
 process starts with that group.
 
 Disk and network use `/proc/diskstats` (whole disks only) and `/proc/net/dev` (without loopback), the clock
-speed `/proc/cpuinfo`, uptime `/proc/uptime` and the GPU `/sys/class/drm/card*/device` (`gpu_busy_percent`, `mem_info_vram_*`, `uevent`,
+speed `/proc/cpuinfo`, uptime `/proc/uptime` and the GPU `/sys/class/drm/card*/device` (`gpu_busy_percent`, `mem_info_vram_*`, `mem_info_gtt_*`, `uevent`,
 `hwmon/hwmon*/temp1_input`). The GPU load is chosen per driver (`GpuLoadStrategy`): amdgpu `gpu_busy_percent`; i915
 `gt/gt0/rc6_residency_ms` and xe `device/tile0/gt0/gtidle/idle_residency_ms`, idle time counters, so the load is
 100% minus the idle share between two samples (no privilege needed). The per engine DRM `fdinfo` of other
@@ -91,9 +92,12 @@ In Soong: `PcTaskManagerCoreTests` (`java_test_host`, `atest`-able).
 
 - Not built or run on a device yet: only the host tests and the Compose typecheck have run.
 - SELinux: the device is permissive. Enforcing needs read access from `platform_app` (or a dedicated
-  domain) to `/proc/<pid>` of other domains; the rules are not written.
+  domain) to `/proc/<pid>` of other domains and to the GPU files in `/sys/class/drm/card*/device`, which carry the
+  generic `sysfs` label; the rules are not written.
 - GPU: nouveau (kernel 7.2) exports no load or video memory and no fdinfo: its GPU shows without a graph, with its
-  temperature (hwmon) and driver. i915 and xe have a load but no video memory in sysfs. The first reading after
+  temperature (hwmon) and driver. i915 and xe have a load but no video memory in sysfs, dedicated or shared: their
+  shared memory is only in each process's `fdinfo` (`drm-total-system0` for i915, `drm-total-system` for xe), which
+  the app cannot read, so only amdgpu shows it. The first reading after
   start has no load yet (two samples are needed). A card with no vendor id (simpledrm) is absent. Per app network and
   disk columns show a dash where the system hides the counters (another uid's traffic, `/proc/<pid>/io`).
 - App history starts when the window opens; it keeps no data between runs.

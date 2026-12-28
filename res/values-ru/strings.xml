@@ -90,7 +90,8 @@
     <string name="fact_receive">Приём</string>
     <string name="fact_send">Передача</string>
     <string name="fact_interface">Интерфейс</string>
-    <string name="fact_video_memory">Видеопамять</string>
+    <string name="fact_dedicated_memory">Выделенная память</string>
+    <string name="fact_shared_memory">Общая память</string>
     <string name="fact_temperature">Температура</string>
     <string name="fact_driver">Драйвер</string>
     <string name="gpu_load_not_reported">Не сообщается</string>

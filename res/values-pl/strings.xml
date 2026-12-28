@@ -83,7 +83,8 @@
     <string name="fact_receive">Odbieranie</string>
     <string name="fact_send">Wysyłanie</string>
     <string name="fact_interface">Interfejs</string>
-    <string name="fact_video_memory">Pamięć wideo</string>
+    <string name="fact_dedicated_memory">Pamięć dedykowana</string>
+    <string name="fact_shared_memory">Pamięć współdzielona</string>
     <string name="status_running">Uruchomione</string>
     <string name="status_closed">Zamknięte</string>
     <string name="status_enabled">Włączone</string>

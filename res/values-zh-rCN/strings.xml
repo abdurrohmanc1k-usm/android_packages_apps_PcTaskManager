@@ -90,7 +90,8 @@
     <string name="fact_receive">接收</string>
     <string name="fact_send">发送</string>
     <string name="fact_interface">接口</string>
-    <string name="fact_video_memory">显存</string>
+    <string name="fact_dedicated_memory">专用显存</string>
+    <string name="fact_shared_memory">共享显存</string>
     <string name="fact_temperature">温度</string>
     <string name="fact_driver">驱动程序</string>
     <string name="gpu_load_not_reported">未报告</string>
