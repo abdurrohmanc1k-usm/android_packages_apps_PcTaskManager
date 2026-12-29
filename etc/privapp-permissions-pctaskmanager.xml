@@ -8,5 +8,7 @@
         <permission name="android.permission.CHANGE_COMPONENT_ENABLED_STATE" />
         <!-- Wakelocks and Services: read the power and activity managers' dumps. -->
         <permission name="android.permission.DUMP" />
+        <!-- Battery widget: the battery's state of health. -->
+        <permission name="android.permission.BATTERY_STATS" />
     </privapp-permissions>
 </permissions>
