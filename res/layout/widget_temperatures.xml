@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The hottest reading in the header, then one row per kind of sensor the PC has. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    style="@style/PcWidgetCard">
+
+    <LinearLayout style="@style/PcWidgetHeader">
+
+        <TextView
+            style="@style/PcWidgetTitle"
+            android:text="@string/widget_temperatures_title" />
+
+        <TextView
+            android:id="@+id/value"
+            style="@style/PcWidgetValue" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/detail"
+        style="@style/PcWidgetDetail"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/graph"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/temp_row_0"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/temp_label_0"
+                style="@style/PcWidgetDetail"
+                android:layout_width="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/temp_value_0"
+                style="@style/PcWidgetDetail"
+                android:layout_width="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textColor="@color/widget_text" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/temp_row_1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/temp_label_1"
+                style="@style/PcWidgetDetail"
+                android:layout_width="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/temp_value_1"
+                style="@style/PcWidgetDetail"
+                android:layout_width="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textColor="@color/widget_text" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/temp_row_2"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/temp_label_2"
+                style="@style/PcWidgetDetail"
+                android:layout_width="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/temp_value_2"
+                style="@style/PcWidgetDetail"
+                android:layout_width="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textColor="@color/widget_text" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/temp_row_3"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/temp_label_3"
+                style="@style/PcWidgetDetail"
+                android:layout_width="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/temp_value_3"
+                style="@style/PcWidgetDetail"
+                android:layout_width="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textColor="@color/widget_text" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/temp_row_4"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/temp_label_4"
+                style="@style/PcWidgetDetail"
+                android:layout_width="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/temp_value_4"
+                style="@style/PcWidgetDetail"
+                android:layout_width="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textColor="@color/widget_text" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/temp_row_5"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/temp_label_5"
+                style="@style/PcWidgetDetail"
+                android:layout_width="0dp"
+                android:layout_weight="1" />
+
+            <TextView
+                android:id="@+id/temp_value_5"
+                style="@style/PcWidgetDetail"
+                android:layout_width="wrap_content"
+                android:layout_marginStart="8dp"
+                android:textColor="@color/widget_text" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

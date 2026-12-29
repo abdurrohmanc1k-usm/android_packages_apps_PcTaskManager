@@ -36,6 +36,12 @@ move to the next and previous one.
   how long they have run, then **Wakelocks**: what keeps the PC awake right now, the framework's partial
   wakelocks (name, owner app or uid, time held) and the kernel's active wakeup sources.
 - A **Settings > Apps** tile ("Task Manager").
+- **Desktop widgets** (long press on the desktop, **Widgets**, then **Task Manager**): CPU, memory, disk and network,
+  each with its value and a bar graph of the last 24 readings (twelve minutes); battery (charge, charging or time
+  left, health); temperatures (processor, graphics, disk, system, Wi-Fi and battery, the hottest in the header). They
+  are resizable: from about 100 dp high they show the graph or the list, below that only the value and one line. They
+  take the wallpaper colors and follow the light or dark theme at once. A click opens the task manager (the battery
+  widget opens the battery settings). Nothing changes until a widget is placed on the desktop.
 
 ## Where the numbers come from
 
@@ -60,6 +66,19 @@ The wakelocks come from `dumpsys power` (the app dumps the `power` service itsel
 `/sys/kernel/debug/wakeup_sources` (or `/d/wakeup_sources`); the kernel part stays empty where debugfs is
 not readable by the app.
 
+### Widgets
+
+All widgets on the desktop are redrawn together from one reading (`SystemWidgetUpdater`), every 30 seconds while the
+screen is on (`WidgetTicker`, an inexact alarm that does not wake the PC). With the screen off nothing is read: the
+alarm only comes back every 5 minutes to check, and a running process redraws as soon as the screen turns on. With no
+widget left the alarm is cancelled. CPU, memory, disk and network come from the same `/proc` files as above
+(`WidgetMonitor`, without the per process reading); disk free space from `StatFs` on `/data`. The battery comes from
+the battery broadcast and `BatteryManager` (charge counter, current, `computeChargeTimeRemaining`, state of health,
+which needs `android.permission.BATTERY_STATS`), filled on a PC by our health HAL from the ACPI energy files.
+Temperatures come from `/sys/class/hwmon/hwmon*` (`HwmonReader`): the driver's `name` says what it measures (coretemp,
+k10temp, amdgpu, nvme, acpitz, iwlwifi...) and its first input is the summary sensor. The graphs are rows of thin
+progress bars, not pictures, so an update is small and the colors come from the layout.
+
 ## Code
 
 - `core/`: plain Kotlin, no Android. `ProcessReader` (reads a `ProcSource`), `CpuTimes`/`CpuUsage`,
@@ -69,6 +88,10 @@ not readable by the app.
 - `core/` also has `WakelockParser` (the power dump and the wakeup_sources table), `Performance.kt` (disk,
   network, CPU speed and GPU readings, rates and histories), `Inventory.kt` (app usage history, users,
   uid names, services parser, details order).
+- `core/` has the widgets' readers too: `WidgetMonitor` (machine totals and their histories) and `HwmonReader`
+  (temperatures).
+- `src/widget/`: the widget providers, `SystemWidgetUpdater`, `WidgetTicker`, `BatteryReader`, the renderers (one per
+  widget, two sizes each) and `Bars`.
 - `src/`: `WakelockReader`, `TaskManagerViewModel` (samples while the screen is visible), `ProcFileSource`,
   `PackageAppCatalog` (labels and icons), `AppEnder`, and the Compose UI in `ui/`.
 
@@ -100,6 +123,8 @@ In Soong: `PcTaskManagerCoreTests` (`java_test_host`, `atest`-able).
   the app cannot read, so only amdgpu shows it. The first reading after
   start has no load yet (two samples are needed). A card with no vendor id (simpledrm) is absent. Per app network and
   disk columns show a dash where the system hides the counters (another uid's traffic, `/proc/<pid>/io`).
+- Widgets: not run on a device yet (no build has run). SELinux enforcing would also need read access to
+  `/sys/class/hwmon` for the temperatures widget.
 - App history starts when the window opens; it keeps no data between runs.
 - Search and multiple selection in the table.
 

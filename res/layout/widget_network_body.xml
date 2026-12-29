@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The body of the network widget: what it sends, then receive bars growing up over send bars growing down. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:orientation="vertical">
+
+    <TextView
+        android:id="@+id/detail"
+        style="@style/PcWidgetDetail" />
+
+    <LinearLayout
+        android:id="@+id/graph"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="8dp"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:orientation="horizontal">
+            <include android:id="@+id/bar_00" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_01" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_02" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_03" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_04" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_05" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_06" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_07" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_08" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_09" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_10" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_11" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_12" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_13" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_14" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_15" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_16" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_17" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_18" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_19" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_20" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_21" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_22" layout="@layout/widget_bar" />
+            <include android:id="@+id/bar_23" layout="@layout/widget_bar" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="2dp"
+            android:orientation="horizontal">
+            <include android:id="@+id/send_bar_00" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_01" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_02" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_03" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_04" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_05" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_06" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_07" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_08" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_09" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_10" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_11" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_12" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_13" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_14" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_15" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_16" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_17" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_18" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_19" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_20" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_21" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_22" layout="@layout/widget_send_bar" />
+            <include android:id="@+id/send_bar_23" layout="@layout/widget_send_bar" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
